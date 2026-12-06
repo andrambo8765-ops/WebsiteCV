@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Digital CV — Sutandra Nafillah</title>
+  <meta name="description" content="Website portofolio dan CV digital pribadi milik Sutandra Nafillah, mahasiswa Teknologi Informasi Universitas Teuku Umar." />
+
+  <!-- Google Fonts modern (Plus Jakarta Sans untuk heading & DM Sans untuk isi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Menghubungkan file CSS eksternal (murni HTML & CSS, tanpa JavaScript) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       FITUR INTERAKTIF 2: Mode Gelap / Terang (Checkbox Tersembunyi + ~)
+       Input checkbox diletakkan di awal body agar selector sibling (~)
+       pada CSS dapat mengubah CSS variables di seluruh .page-wrapper.
+       ===================================================================== -->
+  <input
+    type="checkbox"
+    id="theme-toggle"
+    class="theme-checkbox"
+    aria-label="Ubah tampilan antara mode terang dan mode gelap"
+  />
+
+  <div class="page-wrapper">
+    <!-- ===================================================================
+         FITUR INTERAKTIF 1: Navigasi Sticky Minimalis + Smooth Scroll
+         Header kaca bening (translucent) dengan monogram brand, tautan
+         navigasi bersih tanpa kotak berlebih, tombol Contact, serta menu
+         hamburger murni CSS untuk layar ponsel.
+         =================================================================== -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">SN</span>
+          <span class="brand-name">Sutandra Nafillah</span>
+        </a>
+
+        <input
+          type="checkbox"
+          id="nav-toggle"
+          class="nav-toggle-checkbox"
+          aria-label="Buka atau tutup menu navigasi"
+        />
+        <label for="nav-toggle" class="nav-toggle-btn" aria-label="Menu navigasi">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </label>
+
+        <nav class="site-nav" aria-label="Navigasi utama">
+          <ul class="nav-list">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#education" class="nav-link">Education</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#experience" class="nav-link">Experience</a></li>
+            <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+            <li class="nav-mobile-only"><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#contact" class="btn btn-primary btn-nav-cta">Contact Me</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- =================================================================
+           BAGIAN 1: HOME (id="home")
+           Kanvas hero terbuka berlatar kisi arsitektural halus dengan
+           hierarki tipografi tegas, bingkai foto berlapis, tombol tema,
+           serta strip ringkasan 4 kolom di bagian bawah hero.
+           ================================================================= -->
+      <section id="home" class="section-hero">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="container hero-container">
+          <div class="hero-top-bar">
+            <p class="hero-kicker">
+              Mahasiswa Program Studi Teknologi Informasi · Universitas Teuku Umar (UTU)
+            </p>
+            <!-- Pengalih Mode Gelap / Terang (Fitur Interaktif 2) -->
+            <label for="theme-toggle" class="theme-switch" title="Ganti tema tampilan">
+              <span class="theme-switch-track" aria-hidden="true">
+                <span class="theme-switch-thumb"></span>
+              </span>
+              <span class="theme-label-light">Mode Gelap</span>
+              <span class="theme-label-dark">Mode Terang</span>
+            </label>
+          </div>
+
+          <div class="hero-split">
+            <div class="hero-content">
+              <h1 class="hero-title">Sutandra Nafillah</h1>
+              <p class="hero-tagline">
+                Mahasiswa Teknologi Informasi yang terampil membuat website dan mengelola database
+                dengan struktur kode yang bersih serta terorganisir.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#portfolio" class="btn btn-primary">Lihat Portfolio &rarr;</a>
+                <a href="#contact" class="btn btn-secondary">Hubungi Saya</a>
+              </div>
+            </div>
+
+            <!-- Foto profil dengan bingkai modern berlapis & efek hover (Fitur Interaktif 6) -->
+            <figure class="hero-visual">
+              <div class="hero-visual-glow" aria-hidden="true"></div>
+              <div class="hero-photo-frame">
+                <img
+                  src="images/foto.jpg"
+                  alt="Foto profil Sutandra Nafillah"
+                  class="profile-photo"
+                  width="480"
+                  height="640"
+                />
+                <figcaption class="hero-photo-overlay">
+                  <span class="overlay-name">Sutandra Nafillah</span>
+                  <span class="overlay-meta">Meulaboh, Aceh Barat</span>
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+
+          <!-- Strip ringkasan 4 kolom arsitektural di bawah hero -->
+          <div class="hero-highlights" aria-label="Ringkasan profil utama">
+            <div class="highlight-item">
+              <span class="highlight-label">Program Studi</span>
+              <strong class="highlight-value">S1 Teknologi Informasi</strong>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-label">Universitas</span>
+              <strong class="highlight-value">Universitas Teuku Umar</strong>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-label">Fokus Utama</span>
+              <strong class="highlight-value">Website &amp; Database</strong>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-label">Domisili</span>
+              <strong class="highlight-value">Meulaboh, Aceh Barat</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           BAGIAN 2: ABOUT ME (id="about")
+           Menggabungkan narasi 3 paragraf dengan kartu data diri terstruktur.
+           ================================================================= -->
+      <section id="about" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">01 · Profil Singkat</p>
+            <h2>About Me</h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-prose-card">
+              <p class="about-lead">
+                Saya adalah mahasiswa Program Studi Teknologi Informasi di Universitas Teuku Umar (UTU)
+                yang berdomisili di Meulaboh, Aceh Barat. Selama menempuh studi di bidang teknologi
+                informasi, saya memfokuskan diri pada pengembangan web dan pengelolaan data terstruktur.
+              </p>
+              <p>
+                Dalam pembuatan website, saya terampil merancang dan membangun halaman web sekaligus
+                memahami struktur kode website secara menyeluruh. Pemahaman terhadap susunan kode HTML
+                dan CSS membantu saya memastikan setiap halaman tampil rapi, konsisten, dan mudah diakses
+                di berbagai ukuran perangkat.
+              </p>
+              <p>
+                Di samping kemampuan membuat website, saya juga memahami konsep dan pengelolaan database.
+                Pengalaman saya bekerja sebagai admin yang bertugas mengelola database melatih ketelitian,
+                kedisiplinan dalam pencatatan data, serta kemampuan menjaga keteraturan informasi secara
+                profesional.
+              </p>
+            </div>
+
+            <!-- Data singkat pribadi dalam tata letak daftar bersih -->
+            <aside class="about-summary" aria-label="Informasi pribadi singkat">
+              <div class="about-summary-header">
+                <h3>Identitas Pribadi</h3>
+                <span class="about-status-badge">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  Mahasiswa Aktif
+                </span>
+              </div>
+              <dl class="info-list">
+                <div class="info-row">
+                  <dt>Nama Lengkap</dt>
+                  <dd>Sutandra Nafillah</dd>
+                </div>
+                <div class="info-row">
+                  <dt>Tempat, Tanggal Lahir</dt>
+                  <dd>Meulaboh, 06 Februari 2006</dd>
+                </div>
+                <div class="info-row">
+                  <dt>Lokasi</dt>
+                  <dd>Meulaboh, Aceh Barat, Indonesia</dd>
+                </div>
+                <div class="info-row">
+                  <dt>Email</dt>
+                  <dd>Sutandra12@gmail.com</dd>
+                </div>
+                <div class="info-row">
+                  <dt>Minat Utama</dt>
+                  <dd>Pembuatan Website &amp; Pengelolaan Database</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           BAGIAN 3: EDUCATION (id="education")
+           Timeline horizontal 4 kolom di layar desktop (otomatis menjadi
+           timeline vertikal di layar kecil), urut dari terbaru ke terlama.
+           ================================================================= -->
+      <section id="education" class="section section-tinted">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">02 · Riwayat Akademik</p>
+            <h2>Education</h2>
+          </div>
+
+          <ol class="edu-timeline">
+            <!-- Koreksi tahun masuk jika berbeda -->
+            <li class="edu-card">
+              <div class="edu-marker" aria-hidden="true"></div>
+              <div class="edu-period">2024 – Sekarang</div>
+              <h3>Universitas Teuku Umar (UTU)</h3>
+              <p class="edu-degree">S1 Teknologi Informasi</p>
+              <p class="edu-desc">
+                Meulaboh, Aceh Barat. Mendalami pembuatan website, struktur kode, dan pengelolaan basis data.
+              </p>
+            </li>
+
+            <li class="edu-card">
+              <div class="edu-marker" aria-hidden="true"></div>
+              <h3>MAN 1 Aceh Barat</h3>
+              <p class="edu-degree">SMA / Sederajat</p>
+              <p class="edu-desc">
+                Menyelesaikan pendidikan menengah atas di Kabupaten Aceh Barat.
+              </p>
+            </li>
+
+            <li class="edu-card">
+              <div class="edu-marker" aria-hidden="true"></div>
+              <h3>MTsN 3 Aceh Barat</h3>
+              <p class="edu-degree">SMP / Sederajat</p>
+              <p class="edu-desc">
+                Menyelesaikan pendidikan menengah pertama di Kabupaten Aceh Barat.
+              </p>
+            </li>
+
+            <li class="edu-card">
+              <div class="edu-marker" aria-hidden="true"></div>
+              <h3>MIN 8 Aceh Barat</h3>
+              <p class="edu-degree">SD / Sederajat</p>
+              <p class="edu-desc">
+                Menyelesaikan pendidikan dasar sebagai langkah awal perjalanan akademik.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           BAGIAN 4: SKILLS (id="skills")
+           FITUR INTERAKTIF 3: Skill bar animasi memakai CSS @keyframes
+           yang terisi otomatis ketika halaman dimuat.
+           ================================================================= -->
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">03 · Kompetensi</p>
+            <h2>Skills</h2>
+          </div>
+
+          <div class="skills-grid">
+            <div class="skills-card">
+              <h3 class="skills-subheading">Keterampilan Teknis</h3>
+
+              <!-- Persentase tingkat keahlian (disesuaikan dengan level mahasiswa) -->
+              <div class="skill-item">
+                <div class="skill-header">
+                  <span class="skill-name">Membuat Website Dasar (HTML &amp; CSS)</span>
+                  <span class="skill-percent">75%</span>
+                </div>
+                <div class="skill-track" aria-label="Tingkat keahlian HTML dan CSS">
+                  <div class="skill-fill" style="--skill-level: 75%;"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-header">
+                  <span class="skill-name">Memahami Struktur Kode Website</span>
+                  <span class="skill-percent">70%</span>
+                </div>
+                <div class="skill-track" aria-label="Tingkat keahlian struktur kode website">
+                  <div class="skill-fill" style="--skill-level: 70%;"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-header">
+                  <span class="skill-name">Mengelola Database Dasar</span>
+                  <span class="skill-percent">68%</span>
+                </div>
+                <div class="skill-track" aria-label="Tingkat keahlian pengelolaan database">
+                  <div class="skill-fill" style="--skill-level: 68%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skills-card">
+              <h3 class="skills-subheading">Keterampilan Non-Teknis</h3>
+              <ol class="soft-skills-list">
+                <li>
+                  <span class="soft-index">01</span>
+                  <div class="soft-copy">
+                    <strong>Teliti &amp; Rapi</strong>
+                    <span>Terbiasa mengecek ulang struktur kode dan kerapian data saat mengerjakan tugas kuliah maupun admin.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="soft-index">02</span>
+                  <div class="soft-copy">
+                    <strong>Komunikasi &amp; Kerja Tim</strong>
+                    <span>Mampu berdiskusi dan bekerja sama dengan baik saat mengerjakan tugas kelompok di kampus.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="soft-index">03</span>
+                  <div class="soft-copy">
+                    <strong>Mau Terus Belajar &amp; Tepat Waktu</strong>
+                    <span>Aktif mempelajari materi baru di perkuliahan dan berusaha menyelesaikan tugas sesuai jadwal.</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="skills-card softwares-card">
+            <div class="softwares-header">
+              <span class="softwares-badge">Softwares</span>
+              <p class="softwares-subtitle">Aplikasi dan perangkat lunak yang sering saya gunakan dalam perkuliahan dan pengerjaan proyek.</p>
+            </div>
+
+            <ul class="softwares-grid" aria-label="Daftar aplikasi yang dikuasai">
+              <li class="software-item">
+                <div class="software-icon-box">
+                  <img src="images/icons/vscode.svg" alt="Logo VS Code" class="software-icon-img" width="44" height="44" />
+                </div>
+                <span class="software-name">VS Code</span>
+              </li>
+
+              <li class="software-item">
+                <div class="software-icon-box software-icon-dark">
+                  <img src="images/icons/figma.svg" alt="Logo Figma" class="software-icon-img" width="44" height="44" />
+                </div>
+                <span class="software-name">Figma</span>
+              </li>
+
+              <li class="software-item">
+                <div class="software-icon-box">
+                  <img src="images/icons/mysql.svg" alt="Logo MySQL" class="software-icon-img" width="48" height="48" />
+                </div>
+                <span class="software-name">MySQL</span>
+              </li>
+
+              <li class="software-item">
+                <div class="software-icon-box">
+                  <img src="images/icons/github.svg" alt="Logo GitHub" class="software-icon-img" width="44" height="44" />
+                </div>
+                <span class="software-name">GitHub</span>
+              </li>
+
+              <li class="software-item">
+                <div class="software-icon-box">
+                  <img src="images/icons/xampp.svg" alt="Logo XAMPP" class="software-icon-img" width="42" height="42" />
+                </div>
+                <span class="software-name">XAMPP</span>
+              </li>
+
+              <li class="software-item">
+                <div class="software-icon-box">
+                  <img src="images/icons/canva.svg" alt="Logo Canva" class="software-icon-img" width="44" height="44" />
+                </div>
+                <span class="software-name">Canva</span>
+              </li>
+
+              <li class="software-item">
+                <div class="software-icon-box">
+                  <img src="images/icons/excel.png" alt="Logo Microsoft Excel" class="software-icon-img" width="44" height="44" />
+                </div>
+                <span class="software-name">MS Excel</span>
+              </li>
+
+              <li class="software-item">
+                <div class="software-icon-box">
+                  <img src="images/icons/chrome.svg" alt="Logo Google Chrome" class="software-icon-img" width="44" height="44" />
+                </div>
+                <span class="software-name">Chrome</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           BAGIAN 5: EXPERIENCE & ACHIEVEMENT (id="experience")
+           FITUR INTERAKTIF 4: Accordion menggunakan tag HTML <details> dan
+           <summary> murni tanpa JavaScript.
+           ================================================================= -->
+      <section id="experience" class="section section-tinted">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">04 · Rekam Jejak</p>
+            <h2>Experience &amp; Achievement</h2>
+          </div>
+
+          <div class="accordion-list">
+            <details class="accordion-item" open>
+              <summary class="accordion-summary">
+                <div class="accordion-title-group">
+                  <h3>Admin Member Gym (Pengelola Database)</h3>
+                  <p class="accordion-meta">BnB Fitness Club Meulaboh</p>
+                </div>
+              </summary>
+              <div class="accordion-body">
+                <p>
+                  Bertugas sebagai admin yang mengelola database keanggotaan serta membantu operasional
+                  administrasi member di BnB Fitness Club Meulaboh.
+                </p>
+                <ul class="accordion-tasks">
+                  <li>Menginput data nama member baru ke dalam database secara rapi dan terstruktur.</li>
+                  <li>Memproses perpanjangan keanggotaan bagi member yang sudah habis masa aktifnya.</li>
+                  <li>Mengirimkan broadcast informasi, pengumuman, maupun pengingat kepada para member.</li>
+                  <li>Menjaga keakuratan dan keteraturan data member agar mudah ditelusuri kembali.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           BAGIAN 6: PORTFOLIO (id="portfolio")
+           Tata letak Bento modern: 1 karya utama lebar penuh + 3 karya sejajar.
+           FITUR INTERAKTIF 5: Klik gambar membuka Lightbox (:target).
+           FITUR INTERAKTIF 6: Efek hover dinamis pada kartu dan gambar.
+           ================================================================= -->
+      <section id="portfolio" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">05 · Hasil Karya</p>
+            <h2>Portfolio</h2>
+          </div>
+
+          <div class="portfolio-bento">
+            <!-- Karya 1: Sistem Database -->
+            <article class="portfolio-card">
+              <figure class="portfolio-figure">
+                <a href="#lightbox-2" class="portfolio-media-link" aria-label="Perbesar gambar skema database rental PlayStation">
+                  <img
+                    src="images/portfolio2.png"
+                    alt="Diagram ERD Sistem Database Rental PlayStation dengan tabel Unit, Reservasi, Pengguna, Tarif, Sesi Bermain, dan Pembayaran"
+                    width="800"
+                    height="600"
+                  />
+                  <span class="zoom-hint">Lihat Gambar</span>
+                </a>
+                <figcaption class="portfolio-content">
+                  <p class="portfolio-tools">Basis Data · ERD · MySQL</p>
+                  <h3>Sistem Database Rental PlayStation</h3>
+                  <p class="portfolio-desc">
+                    Perancangan skema database relasional (ERD) untuk mengelola unit PS, data pengguna,
+                    reservasi, tarif paket, sesi bermain, dan transaksi pembayaran.
+                  </p>
+                  <div class="portfolio-links">
+                    <a href="#lightbox-2" class="link-action">Buka Pratinjau</a>
+                    <a href="#contact" class="link-action">Diskusikan Karya</a>
+                  </div>
+                </figcaption>
+              </figure>
+            </article>
+
+            <!-- Karya 3 -->
+            <article class="portfolio-card">
+              <figure class="portfolio-figure">
+                <a href="#lightbox-3" class="portfolio-media-link" aria-label="Perbesar gambar kode IoT jemuran otomatis">
+                  <img
+                    src="images/portfolio3.png"
+                    alt="Kode program Arduino C++ untuk proyek IoT Jemuran Otomatis dengan sensor air, LDR, buzzer, dan servo"
+                    width="800"
+                    height="600"
+                  />
+                  <span class="zoom-hint">Lihat Gambar</span>
+                </a>
+                <figcaption class="portfolio-content">
+                  <p class="portfolio-tools">IoT · Arduino · C++</p>
+                  <h3>Jemuran Otomatis Berbasis IoT</h3>
+                  <p class="portfolio-desc">
+                    Proyek IoT sistem jemuran otomatis yang menggabungkan sensor air, sensor cahaya LDR,
+                    buzzer indikator, dan motor servo untuk menggerakkan jemuran secara otomatis.
+                  </p>
+                  <div class="portfolio-links">
+                    <a href="#lightbox-3" class="link-action">Buka Pratinjau</a>
+                    <a href="#contact" class="link-action">Diskusikan Karya</a>
+                  </div>
+                </figcaption>
+              </figure>
+            </article>
+
+            <!-- Karya 4 -->
+            <article class="portfolio-card">
+              <figure class="portfolio-figure">
+                <a href="#lightbox-4" class="portfolio-media-link" aria-label="Perbesar gambar desain UI kasir NetBeans">
+                  <img
+                    src="images/portfolio4.jpg"
+                    alt="Desain antarmuka Kasir Booking Lapangan Bola bergaya NetBeans IDE yang dibuat menggunakan Figma"
+                    width="800"
+                    height="600"
+                  />
+                  <span class="zoom-hint">Lihat Gambar</span>
+                </a>
+                <figcaption class="portfolio-content">
+                  <p class="portfolio-tools">Figma · UI Design · NetBeans</p>
+                  <h3>Desain UI Kasir Booking Lapangan</h3>
+                  <p class="portfolio-desc">
+                    Perancangan desain antarmuka aplikasi kasir booking lapangan bola bergaya NetBeans
+                    menggunakan Figma, meliputi form pemesanan, tabel transaksi, hingga perhitungan bayar.
+                  </p>
+                  <div class="portfolio-links">
+                    <a href="#lightbox-4" class="link-action">Buka Pratinjau</a>
+                    <a href="#contact" class="link-action">Diskusikan Karya</a>
+                  </div>
+                </figcaption>
+              </figure>
+            </article>
+
+            <!-- Karya 5 -->
+            <article class="portfolio-card">
+              <figure class="portfolio-figure">
+                <a href="#lightbox-5" class="portfolio-media-link portfolio-media-contain" aria-label="Perbesar gambar aplikasi AI Pet Klinik">
+                  <img
+                    src="images/portfolio5.jpg"
+                    alt="Tampilan antarmuka aplikasi mobile AI Pet Klinik Satwa Sehat dengan fitur Tanya Tim AI, Adopsi, Janji, dan Hewan Saya"
+                    width="800"
+                    height="600"
+                  />
+                  <span class="zoom-hint">Lihat Gambar</span>
+                </a>
+                <figcaption class="portfolio-content">
+                  <p class="portfolio-tools">Mobile App · AI Assistant · UI Design</p>
+                  <h3>Aplikasi AI Pet Klinik</h3>
+                  <p class="portfolio-desc">
+                    Aplikasi mobile Klinik Satwa Sehat yang dilengkapi fitur Agen AI untuk konsultasi gejala,
+                    jadwal perawatan, adopsi hewan, serta pengelolaan profil hewan peliharaan.
+                  </p>
+                  <div class="portfolio-links">
+                    <a href="#lightbox-5" class="link-action">Buka Pratinjau</a>
+                    <a href="#contact" class="link-action">Diskusikan Karya</a>
+                  </div>
+                </figcaption>
+              </figure>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           BAGIAN 7: CONTACT ME (id="contact")
+           FITUR INTERAKTIF 7: Form kontak dengan validasi bawaan HTML
+           (atribut required, type="email", minlength, dan placeholder).
+           ================================================================= -->
+      <section id="contact" class="section section-tinted">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">06 · Hubungi Saya</p>
+            <h2>Contact Me</h2>
+          </div>
+
+          <!-- Kartu split terpadu: panel kontak gelap kontras tinggi + form bersih -->
+          <div class="contact-shell">
+            <div class="contact-info-panel">
+              <h3>Mari Terhubung</h3>
+              <p class="contact-intro">
+                Terbuka untuk diskusi proyek pembuatan website, pengelolaan data, maupun peluang kerja
+                dan kolaborasi akademik.
+              </p>
+
+              <dl class="contact-details">
+                <div class="contact-detail-row">
+                  <dt>Email</dt>
+                  <dd>Sutandra12@gmail.com</dd>
+                </div>
+                <div class="contact-detail-row">
+                  <dt>No. WhatsApp</dt>
+                  <dd>+62 822-9967-5980</dd>
+                </div>
+                <div class="contact-detail-row">
+                  <dt>Lokasi</dt>
+                  <dd>Meulaboh, Aceh Barat, Indonesia</dd>
+                </div>
+              </dl>
+
+              <!-- Tulis media sosial yang benar-benar dimiliki dan hapus yang tidak ada -->
+              <div class="social-block">
+                <h4>Media Sosial</h4>
+                <ul class="social-links">
+                  <li><a href="https://www.instagram.com/sut4ndra/" target="_blank" rel="noopener noreferrer">Instagram · @sut4ndra</a></li>
+                  <li><a href="https://www.tiktok.com/@ndraaaa_25" target="_blank" rel="noopener noreferrer">TikTok · @ndraaaa_25</a></li>
+                  <li><a href="https://github.com/sutandranafillah" target="_blank" rel="noopener noreferrer">GitHub · sutandranafillah</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Form kontak dengan validasi HTML5 murni dan pengiriman via mailto -->
+            <form class="contact-form" action="mailto:andra.mbo8765@gmail.com" method="post" enctype="text/plain">
+              <h3>Kirim Pesan</h3>
+
+              <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input
+                  type="text"
+                  id="nama"
+                  name="nama"
+                  required
+                  minlength="3"
+                  placeholder="Masukkan nama lengkap Anda"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Alamat Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  placeholder="nama@contoh.com"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="subjek">Subjek Pesan</label>
+                <input
+                  type="text"
+                  id="subjek"
+                  name="subjek"
+                  required
+                  minlength="4"
+                  placeholder="Contoh: Kolaborasi Pembuatan Website"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="pesan">Pesan</label>
+                <textarea
+                  id="pesan"
+                  name="pesan"
+                  rows="4"
+                  required
+                  minlength="10"
+                  placeholder="Tuliskan pesan Anda minimal 10 karakter..."
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Kirim Pesan</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         FOOTER
+         Menampilkan hak cipta nama pemilik dan tahun 2026.
+         =================================================================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>&copy; 2026 Sutandra Nafillah. Seluruh hak cipta dilindungi.</p>
+        <p class="footer-note">My Digital CV · Meulaboh, Aceh Barat</p>
+      </div>
+    </footer>
+
+    <!-- ===================================================================
+         FITUR INTERAKTIF 5: Lightbox Galeri Portofolio (:target)
+         Setiap dialog memiliki ID unik (#lightbox-2 sampai #lightbox-5)
+         yang aktif ketika link gambar portofolio diklik.
+         =================================================================== -->
+    <div id="lightbox-2" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-2">
+      <a href="#portfolio" class="lightbox-backdrop" aria-label="Tutup pratinjau"></a>
+      <div class="lightbox-dialog">
+        <a href="#portfolio" class="lightbox-close" aria-label="Tutup lightbox">Tutup &times;</a>
+        <img src="images/portfolio2.png" alt="Pratinjau besar diagram ERD Sistem Database Rental PlayStation" />
+        <div class="lightbox-caption">
+          <h3 id="lb-title-2">Sistem Database Rental PlayStation</h3>
+          <p>Perancangan skema database relasional (ERD &amp; MySQL) mencakup tabel Unit, Reservasi, Pengguna, Tarif, Sesi Bermain, dan Pembayaran.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="lightbox-3" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-3">
+      <a href="#portfolio" class="lightbox-backdrop" aria-label="Tutup pratinjau"></a>
+      <div class="lightbox-dialog">
+        <a href="#portfolio" class="lightbox-close" aria-label="Tutup lightbox">Tutup &times;</a>
+        <img src="images/portfolio3.png" alt="Pratinjau besar kode program IoT Jemuran Otomatis" />
+        <div class="lightbox-caption">
+          <h3 id="lb-title-3">Jemuran Otomatis Berbasis IoT</h3>
+          <p>Kode program Arduino (C++) menggunakan sensor air, sensor cahaya LDR, buzzer, dan motor servo.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="lightbox-4" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-4">
+      <a href="#portfolio" class="lightbox-backdrop" aria-label="Tutup pratinjau"></a>
+      <div class="lightbox-dialog">
+        <a href="#portfolio" class="lightbox-close" aria-label="Tutup lightbox">Tutup &times;</a>
+        <img src="images/portfolio4.jpg" alt="Pratinjau besar desain UI Kasir Booking Lapangan Bola di NetBeans" />
+        <div class="lightbox-caption">
+          <h3 id="lb-title-4">Desain UI Kasir Booking Lapangan</h3>
+          <p>Mockup antarmuka aplikasi kasir booking lapangan bola bergaya NetBeans IDE yang dirancang menggunakan Figma.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="lightbox-5" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-5">
+      <a href="#portfolio" class="lightbox-backdrop" aria-label="Tutup pratinjau"></a>
+      <div class="lightbox-dialog">
+        <a href="#portfolio" class="lightbox-close" aria-label="Tutup lightbox">Tutup &times;</a>
+        <img src="images/portfolio5.jpg" alt="Pratinjau besar aplikasi mobile AI Pet Klinik Satwa Sehat" />
+        <div class="lightbox-caption">
+          <h3 id="lb-title-5">Aplikasi AI Pet Klinik</h3>
+          <p>Aplikasi mobile Klinik Satwa Sehat dengan fitur Tanya Tim AI, Adopsi, Janji Temu, dan data Hewan Saya.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         FITUR INTERAKTIF 1 (Lanjutan): Tombol Kembali ke Atas
+         Menggunakan anchor link ke #home dengan smooth scroll.
+         =================================================================== -->
+    <a href="#home" class="back-to-top" aria-label="Kembali ke bagian paling atas">&uarr; Ke Atas</a>
+  </div>
+</body>
+</html>
